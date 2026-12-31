@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101d3c" />
+  <title>Skybound Stories — Island Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skybound Stories home"><span class="brand-mark">✦</span><span>SKYBOUND <b>STORIES</b></span></a>
+      <div class="top-actions">
+        <div class="wallet"><span class="wallet-icon">◈</span><span id="coin-count">0</span><small>GREEN COINS</small></div>
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button>
+        <button class="icon-button help-button" id="help-button" aria-label="Help">?</button>
+      </div>
+    </header>
+    <section class="game-frame" aria-label="Skybound Stories game">
+      <canvas id="game" width="960" height="540" aria-label="Adventure game scene"></canvas>
+      <div class="hud" id="hud">
+        <button class="pill-button back-button" id="back-button"><span>←</span> <span id="back-label">AIRSHIP</span></button>
+        <div class="island-title"><span class="eyebrow" id="island-eyebrow">YOUR ADVENTURE BEGINS</span><strong id="island-name">THE CLOUD ATLAS</strong></div>
+        <div class="medallion-chip"><span class="medal-icon">✹</span><span><b id="medal-count">0</b><small>MEDALLIONS</small></span></div>
+      </div>
+      <div class="mission-card" id="mission-card">
+        <div class="mission-icon">✧</div><div><small>ISLAND QUEST</small><strong id="mission-title">The Beacon's Light</strong><span id="mission-progress">Find 5 star shards</span></div>
+        <button id="mission-dismiss" aria-label="Hide quest">×</button>
+        <div class="progress-track"><i id="quest-progress"></i></div>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="dialogue hidden" id="dialogue"><div class="dialogue-avatar" id="dialogue-avatar">☁</div><div class="dialogue-copy"><b id="dialogue-name">Mira</b><p id="dialogue-text"></p></div><button id="dialogue-next">Continue <span>↗</span></button></div>
+      <div class="screen-overlay" id="overlay">
+        <section class="welcome-panel" id="welcome-panel">
+          <div class="welcome-art"><span class="sun-orbit"></span><span class="tiny-island island-a"></span><span class="tiny-island island-b"></span><span class="little-airship">✈</span><div class="welcome-star">✦</div></div>
+          <div class="welcome-copy"><div class="eyebrow">A WORLD ABOVE THE CLOUDS</div><h1>Your next<br><em>great story</em><br>starts here.</h1><p>Meet curious characters, crack clever puzzles and chart a sky full of island adventures.</p><button class="primary-button" id="begin-button">CREATE YOUR EXPLORER <span>→</span></button><div class="welcome-foot"><span>✦</span> 50 islands. One big adventure.</div></div>
+        </section>
+        <section class="creation-panel hidden" id="creation-panel">
+          <div class="creation-heading"><div class="eyebrow">LET'S GET YOU OUT THERE</div><h2>First, meet your explorer.</h2><p>You can change your look whenever you like.</p></div>
+          <div class="avatar-preview"><div class="avatar-illustration" id="avatar-preview"></div><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span></div>
+          <div class="creation-controls">
+            <label class="name-label">EXPLORER NAME<input id="player-name" maxlength="16" value="Scout" /></label>
+            <div class="choice-row"><span class="choice-label">AVATAR STYLE</span><button class="choice active" data-gender="girl">Adventurer <span>♀</span></button><button class="choice" data-gender="boy">Adventurer <span>♂</span></button></div>
+            <div class="choice-row color-row"><span class="choice-label">PICK A COLOR</span><button class="swatch active" data-color="#df755f" style="--swatch:#df755f" aria-label="Coral outfit"></button><button class="swatch" data-color="#557fd1" style="--swatch:#557fd1" aria-label="Blue outfit"></button><button class="swatch" data-color="#62a77b" style="--swatch:#62a77b" aria-label="Green outfit"></button><button class="swatch" data-color="#a879c1" style="--swatch:#a879c1" aria-label="Purple outfit"></button></div>
+            <button class="primary-button" id="launch-button">BOARD THE AIRSHIP <span>→</span></button>
+          </div>
+        </section>
+        <section class="map-panel hidden" id="map-panel">
+          <div class="map-heading"><div><div class="eyebrow">YOUR SKY CHART</div><h2>Where to next?</h2><p>Choose an island and see what stories await.</p></div><button class="close-button" data-close>×</button></div>
+          <div class="map-layout"><div class="map-visual"><div class="map-cloud cloud-one"></div><div class="map-cloud cloud-two"></div><div class="route route-one"></div><div class="route route-two"></div><button class="map-island active" data-island="0" style="--x:18%;--y:56%"><i>☁</i><span>Cloud Atlas</span></button><button class="map-island locked" data-island="1" style="--x:46%;--y:28%"><i>♜</i><span>Clockwork Isle</span></button><button class="map-island locked" data-island="2" style="--x:73%;--y:58%"><i>♆</i><span>Mythic Tides</span></button><button class="map-island locked" data-island="3" style="--x:86%;--y:22%"><i>☄</i><span>Starfall City</span></button><div class="map-count"><b>01</b> / 50 islands charted</div></div><aside class="island-info"><div class="info-top"><span class="info-symbol" id="info-symbol">☁</span><span class="difficulty">✦ BEGINNER</span></div><div class="eyebrow" id="info-region">THE WINDWARD REACH</div><h3 id="info-title">Cloud Atlas</h3><p id="info-description">A drifting island where the wind keeps old stories alive. Help Mira relight the ancient beacon.</p><div class="info-rewards"><span>QUEST REWARDS</span><b>✹ Medallion <i>◈ 25</i></b><small>★ First clear bonus</small></div><button class="primary-button" id="travel-button">SET SAIL <span>→</span></button></aside></div>
+          <div class="map-footer"><span>✈ AIRSHIP READY</span><span>Use ← → to explore • Enter to travel</span><span>01 / 50</span></div>
+        </section>
+        <section class="wardrobe-panel hidden" id="wardrobe-panel"><div class="simple-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Explorer's wardrobe</h2><p>Mix a look for your next big adventure.</p></div><button class="close-button" data-close>×</button></div><div class="wardrobe-content"><div class="wardrobe-preview"><div class="avatar-illustration large" id="wardrobe-avatar"></div><span id="wardrobe-name">Scout</span></div><div class="wardrobe-options"><span class="choice-label">OUTFIT COLOR</span><div class="outfit-swatches"><button class="swatch" data-color="#df755f" style="--swatch:#df755f"></button><button class="swatch" data-color="#557fd1" style="--swatch:#557fd1"></button><button class="swatch" data-color="#62a77b" style="--swatch:#62a77b"></button><button class="swatch" data-color="#a879c1" style="--swatch:#a879c1"></button><button class="swatch" data-color="#e1ab48" style="--swatch:#e1ab48"></button></div><div class="wardrobe-item"><span class="item-icon">🧢</span><span><b>Trailblazer cap</b><small>Ready for anything</small></span><button class="equip-button" id="cap-toggle">EQUIP</button></div><div class="wardrobe-item"><span class="item-icon">🧣</span><span><b>Sky scarf</b><small>A little extra flair</small></span><button class="equip-button" id="scarf-toggle">EQUIP</button></div><button class="primary-button" data-close>LOOKING GOOD <span>✓</span></button></div></div></section>
+        <section class="pet-panel hidden"><div class="simple-heading"><div><div class="eyebrow">A FRIEND FOR THE JOURNEY</div><h2>Adopt a sky pet</h2><p>Every explorer needs a sidekick.</p></div><button class="close-button" data-close>×</button></div><div class="pet-list"><button class="pet-card selected" data-pet="cloudfox"><span class="pet-doodle fox">☁</span><b>Cloud fox</b><small>Fluffy & fearless</small></button><button class="pet-card" data-pet="puffin"><span class="pet-doodle puffin">🐧</span><b>Sky puffin</b><small>Always curious</small></button><button class="pet-card" data-pet="starling"><span class="pet-doodle starling">✦</span><b>Starling</b><small>Follows the light</small></button></div><div class="pet-footer"><span id="pet-status">Your cloud fox is ready to fly beside you.</span><button class="primary-button" id="adopt-button">ADOPT THIS PET <span>→</span></button></div></section>
+        <section class="arcade-panel hidden"><div class="simple-heading"><div><div class="eyebrow">A LITTLE BREAK</div><h2>Sky games</h2><p>Quick challenges, shiny rewards.</p></div><button class="close-button" data-close>×</button></div><div class="arcade-card"><div class="arcade-art">◈<span>✦</span></div><div class="arcade-copy"><div class="eyebrow">DAILY MINI-GAME</div><h3>Star Catcher</h3><p>Tap the falling stars before they drift away. Catch 8 for a 10 coin bonus!</p><div class="arcade-score"><span>BEST SCORE</span><b id="best-score">0</b></div></div><button class="primary-button" id="play-arcade">PLAY NOW <span>→</span></button></div></section>
+        <section class="arcade-play hidden"><div class="simple-heading"><div><div class="eyebrow">QUICK CHALLENGE</div><h2>Star Catcher</h2><p>Tap or click the stars! <b id="arcade-timer">20</b>s</p></div><button class="close-button" data-close>×</button></div><div class="star-field" id="star-field"><div class="star-score">CAUGHT <b id="arcade-score">0</b> / 8</div><button class="falling-star" aria-label="Catch star">✦</button><button class="falling-star second" aria-label="Catch star">✧</button><button class="falling-star third" aria-label="Catch star">✦</button></div><div class="arcade-result hidden" id="arcade-result"></div></section>
+        <section class="journal-panel hidden"><div class="simple-heading"><div><div class="eyebrow">YOUR ADVENTURE LOG</div><h2>Explorer's journal</h2><p>Every great story starts with a first step.</p></div><button class="close-button" data-close>×</button></div><div class="journal-stats"><div><span>✹</span><b id="journal-medals">0</b><small>MEDALLIONS</small></div><div><span>◈</span><b id="journal-coins">0</b><small>GREEN COINS</small></div><div><span>✦</span><b id="journal-islands">0 / 50</b><small>ISLANDS VISITED</small></div></div><div class="journal-entry"><div class="entry-icon">☁</div><div><small>YOUR FIRST QUEST</small><b>The Beacon's Light</b><p>Find the star shards, then help Mira bring the Cloud Atlas beacon back to life.</p></div><span id="journal-status">IN PROGRESS</span></div><div class="membership-banner"><span>✧</span><div><b>Sky Club membership</b><small>Members get a bonus outfit and 2× coin rewards.</small></div><button id="membership-button">LEARN MORE</button></div></section>
+        <section class="help-panel hidden"><div class="simple-heading"><div><div class="eyebrow">NEW AROUND HERE?</div><h2>How to explore</h2><p>Your adventure is yours to shape.</p></div><button class="close-button" data-close>×</button></div><div class="help-grid"><div><span>⌨</span><b>Move around</b><p>Use <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>. Jump with <kbd>Space</kbd> or <kbd>↑</kbd>.</p></div><div><span>↵</span><b>Talk & interact</b><p>Stand near a character or object and press <kbd>E</kbd> or <kbd>Enter</kbd>.</p></div><div><span>✧</span><b>Find the shards</b><p>Collect all 5 floating star shards. Look high and low across the island.</p></div><div><span>✹</span><b>Earn rewards</b><p>Finish the quest to earn a gold medallion and green coins.</p></div></div></section>
+      </div>
+      <div class="mobile-controls" id="mobile-controls"><button data-control="left">◀</button><button data-control="right">▶</button><button data-control="jump">▲</button><button data-control="action">✧</button></div>
+    </section>
+    <nav class="bottom-nav" aria-label="Game menu"><button class="nav-item active" data-panel="map-panel"><span>✈</span><small>AIRSHIP</small></button><button class="nav-item" data-panel="wardrobe-panel"><span>♙</span><small>STYLE</small></button><button class="nav-item" data-panel="pet-panel"><span>☁</span><small>PETS</small></button><button class="nav-item" data-panel="arcade-panel"><span>◈</span><small>ARCADE</small></button><button class="nav-item" data-panel="journal-panel"><span>▤</span><small>JOURNAL</small></button></nav>
+    <footer class="site-footer"><span>SKYBOUND STORIES</span><span>✦ Made for curious explorers ✦</span><span>© YOUR ADVENTURE AWAITS</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
